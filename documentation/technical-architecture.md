@@ -15,15 +15,16 @@ without exposing implementation details.
 
 ```mermaid
 flowchart TD
-    UI[OWL Invoice Widget] -->|Server requests| ORM[Odoo ORM and backend]
-    ORM --> INV[Invoice Model Extension]
-    ORM --> CONT[Contribution Model]
+    UI[OWL Widget] -->|RPC| ORM[Odoo Backend]
+    ORM --> INV[Invoice]
+    ORM --> CONT[Contribution]
     INV --> CONT
-    ORM --> WIZ[Payment and Allocation Wizards]
-    WIZ --> PAY[Payment Model Extension]
+    ORM --> WIZ[Wizards]
+    WIZ --> PAY[Payment]
     PAY --> CONT
-    PAY --> ACC[Native Accounting Workflow]
+    PAY --> ACC[Accounting]
 ```
+
 
 ## Technology stack
 
